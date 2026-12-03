@@ -6,9 +6,7 @@ batchhatch is a desktop utility for batch file management. It support multiple a
 
 
 <img width="40%" height="auto" alt="mac light mode" src="https://github.com/user-attachments/assets/02900cc1-480f-4004-be18-9343bd05bab8" />
-<img width="40%" height="auto" alt="mac dark mode" src="https://github.com/user-attachments/assets/fff82932-317b-4b67-a2d2-e908f5173394" />
 <img width="40%" height="auto" alt="screenshot-windows-rename-dark" src="https://github.com/user-attachments/assets/ecae90ab-5c13-4996-bc98-8243a29972e9" />
-<img width="40%" height="auto" alt="screenshot-windows-convert-light" src="https://github.com/user-attachments/assets/782d3e26-aeeb-4fe2-9610-0775b64dc581" />
 
 
 ## usage
