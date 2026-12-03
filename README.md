@@ -4,9 +4,7 @@
 
 batchhatch is a desktop utility for batch file management. It support multiple actions like renaming, conversion, resizing, and upscaling. Everything is egg-themed, performed on-device, and offline.
 
-Created by [Graywire Software](https://graywire.net/).
-
-## usage
+## Use batchhatch
 
 1. Drop files into the window or click **Add files**.
 2. Set up **Rename**, **Convert**, or **Resize**. Use **Add Action** to chain rename actions, or choose **AI Photo** or **AI Cartoon** under **Resize** to upscale images.
