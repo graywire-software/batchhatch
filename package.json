@@ -3,7 +3,10 @@
   "version": "0.6.1",
   "private": true,
   "description": "A little egg. A better batch. Rename, convert and compress files together.",
-  "author": "batchhatch",
+  "author": {
+    "name": "Graywire Software",
+    "url": "https://graywire.net/"
+  },
   "license": "MIT",
   "main": "src/main.cjs",
   "scripts": {

@@ -1,8 +1,12 @@
+<img width="64" height="64" alt="egg-yolk" src="https://github.com/user-attachments/assets/ebc6d611-1b56-4db4-800c-47ea72de83a7" />
+
 # batchhatch
 
 batchhatch is a desktop utility for batch file management. It support multiple actions like renaming, conversion, resizing, and upscaling. Everything is egg-themed, performed on-device, and offline.
 
-## Use batchhatch
+Created by [Graywire Software](https://graywire.net/).
+
+## usage
 
 1. Drop files into the window or click **Add files**.
 2. Set up **Rename**, **Convert**, or **Resize**. Use **Add Action** to chain rename actions, or choose **AI Photo** or **AI Cartoon** under **Resize** to upscale images.
@@ -13,10 +17,10 @@ Renaming alone changes filenames in place. Conversion and resizing create new fi
 
 See [rename expressions](docs/rename-expressions.md) for numbering and dates, or use **Help** in the app.
 
-## Build from source
+## building
 
 Use Node.js 24 and follow the setup and packaging instructions for your platform. Packages are written to `dist/`. [Windows build guide](docs/windows-native.md) · [macOS build guide](docs/macos-native.md)
 
-## License
+## license
 
 batchhatch is released under the [MIT License](LICENSE). See [Third-party notices](THIRD_PARTY_NOTICES.md) for dependency licenses and attributions.
