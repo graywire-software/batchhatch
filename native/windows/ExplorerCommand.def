@@ -1,0 +1,4 @@
+LIBRARY batchhatch-shell
+EXPORTS
+  DllGetClassObject
+  DllCanUnloadNow

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.native-release/
+vendor/
+test-results/
+playwright-report/
+.test-artifacts/
+.ai-tools/
+*.log
+.DS_Store
+Thumbs.db
+native/windows/Batchhatch/bin/
+native/windows/Batchhatch/obj/
+native/windows/Batchhatch.AI/bin/
+native/windows/Batchhatch.AI/obj/
+.native-mac/

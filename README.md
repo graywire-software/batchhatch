@@ -1,0 +1,22 @@
+# batchhatch
+
+batchhatch is a desktop utility for batch file management. It support multiple actions like renaming, conversion, resizing, and upscaling. Everything is egg-themed, performed on-device, and offline.
+
+## Use batchhatch
+
+1. Drop files into the window or click **Add files**.
+2. Set up **Rename**, **Convert**, or **Resize**. Use **Add Action** to chain rename actions, or choose **AI Photo** or **AI Cartoon** under **Resize** to upscale images.
+3. For conversion or resizing, choose where to save your files.
+4. Review the names in **Export**, then click **Hatch**.
+
+Renaming alone changes filenames in place. Conversion and resizing create new files and keep the originals. Save settings you use often as a preset.
+
+See [rename expressions](docs/rename-expressions.md) for numbering and dates, or use **Help** in the app.
+
+## Build from source
+
+Use Node.js 24 and follow the setup and packaging instructions for your platform. Packages are written to `dist/`. [Windows build guide](docs/windows-native.md) · [macOS build guide](docs/macos-native.md)
+
+## License
+
+batchhatch is released under the [MIT License](LICENSE). See [Third-party notices](THIRD_PARTY_NOTICES.md) for dependency licenses and attributions.

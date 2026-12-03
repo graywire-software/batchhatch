@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 108" fill="none" stroke="#ffa700" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Original empty woven nest: open bowl, no eggs. -->
+  <path d="M22 44C30 22 126 20 140 44C145 58 116 69 80 69S16 58 22 44Z"/>
+  <path d="M34 44C48 32 111 31 128 44C114 57 49 59 34 44Z" opacity=".65"/>
+  <path d="M20 48C21 76 47 96 81 96C115 96 139 76 141 48M24 61C54 82 105 83 137 62M31 76C62 91 101 91 128 76"/>
+  <path d="M15 48L48 67M13 60L61 80M33 88L83 98M147 51L112 70M145 65L97 85M128 89L77 99M38 31L66 28M100 28L129 35M30 56L60 63M91 64L124 55M43 71L76 82M113 73L86 89"/>
+</svg>

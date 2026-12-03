@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>batchhatch</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="workspace">
+    <aside class="settings" aria-label="Batch settings">
+      <form id="settings-form">
+        <section class="setting-section" id="rename-section" aria-labelledby="rename-heading">
+          <div class="section-heading"><h2 id="rename-heading"><span class="section-icon" data-icon="text"></span>Rename</h2><span class="toggle-hint" id="rename-toggle-hint" aria-describedby="rename-toggle-tooltip"><label class="toggle"><input id="rename-enabled" type="checkbox" role="switch" aria-label="Enable Rename" checked><span class="toggle-track" aria-hidden="true"></span></label><span id="rename-toggle-tooltip" class="toggle-tooltip" role="tooltip">Wait for this batch to finish before changing renaming.</span></span></div>
+          <fieldset id="rename-fields" aria-labelledby="rename-heading">
+          <label for="rename-mode">Operation</label>
+          <select id="rename-mode"><option value="replace">Replace text</option><option value="add">Add text</option><option value="remove">Remove text</option></select>
+          <div id="replace-fields">
+            <label for="find">Find text</label><input id="find" type="text" placeholder="e.g. IMG_" autocomplete="off" spellcheck="false">
+            <label class="check-label"><input id="case-sensitive" type="checkbox"> Case sensitive</label>
+            <label for="replace">Replace text</label><input id="replace" type="text" placeholder="e.g. summer-campaign-" autocomplete="off" spellcheck="false">
+          </div>
+          <div id="add-fields" hidden>
+            <label for="add-text">Add text</label><input id="add-text" type="text" placeholder="e.g. summer-campaign-" autocomplete="off" spellcheck="false">
+            <label for="position">Position</label><select id="position"><option value="prefix">Prefix</option><option value="suffix">Suffix</option><option value="rename">Rename</option></select>
+            <p class="field-hint">Number: $nn$ → 01, 02; $nnn(14)$ → 014, 015. Date: $df(yyyy-MM-dd)$. Starting numbers go in parentheses. Both dollar signs are required. Rename replaces the name before its extension.</p>
+          </div>
+          <div id="remove-fields" hidden>
+            <label for="remove-count">Characters to remove</label><input id="remove-count" type="number" min="1" max="4096" step="1" value="1">
+            <label for="remove-from">Remove from</label><select id="remove-from"><option value="start">Start</option><option value="end">End</option></select>
+            <p class="field-hint">Keep at least one character before the extension.</p>
+          </div>
+          <p class="field-hint">Applies to filenames. Extensions stay intact.</p>
+          </fieldset>
+        </section>
+        <section class="setting-section conversion-section" id="conversion-section" aria-labelledby="convert-heading">
+          <div class="section-heading"><h2 id="convert-heading"><span class="section-icon" data-icon="convert"></span>Convert</h2><span class="toggle-hint" id="convert-toggle-hint" tabindex="0" aria-describedby="convert-toggle-tooltip"><label class="toggle"><input id="convert-enabled" type="checkbox" role="switch" aria-label="Enable Convert" aria-describedby="convert-toggle-tooltip" disabled><span class="toggle-track" aria-hidden="true"></span></label><span id="convert-toggle-tooltip" class="toggle-tooltip" role="tooltip">Add files to see available conversions.</span></span></div>
+          <fieldset id="conversion-fields" aria-labelledby="convert-heading" disabled hidden>
+            <label for="target">Convert to</label>
+            <select id="target"><option value="">No supported formats</option></select>
+            <div id="icon-settings" hidden>
+              <label class="check-label"><input id="icon-multiple" type="checkbox" checked> Export multiple sizes</label>
+              <div id="ico-size-settings"><div class="icon-size-grid" id="ico-sizes" role="group" aria-label="ICO sizes"></div><div class="single-icon-size"><label for="ico-size">Icon size</label><select id="ico-size"></select></div></div>
+              <div id="icns-size-settings"><div class="icon-size-grid" id="icns-sizes" role="group" aria-label="ICNS sizes"></div><div class="single-icon-size"><label for="icns-size">Icon size</label><select id="icns-size"></select></div></div>
+              <p class="field-hint">Artwork keeps its aspect ratio, with transparent padding to fit each square size.</p>
+            </div>
+            <div id="vector-settings" hidden>
+              <label for="vector-ppi">Rasterization PPI</label><input id="vector-ppi" type="number" min="36" max="2400" step="1" value="144">
+              <p class="field-hint">Applies to vector sources. First artboard/page only.</p>
+            </div>
+            <div id="quality-settings" hidden>
+              <div class="quality-label"><label for="quality">Quality</label><output id="quality-value" for="quality">75% Lossy</output></div>
+              <input id="quality" type="range" min="1" max="100" value="75" aria-label="Conversion quality">
+              <div class="range-labels"><span>Smaller file</span><span>Higher quality</span></div>
+            </div>
+            <label class="check-label" id="lossless-label" hidden><input id="lossless" type="checkbox"> Lossless compression</label>
+            <p class="field-hint" id="format-note"></p>
+          <div class="output-settings">
+          <label for="destination">Save converted files</label>
+          <select id="destination" disabled><option value="alongside">Alongside originals</option><option value="folder">In a “hatched” subfolder</option><option value="custom">Somewhere else</option></select>
+          <div id="destination-custom" hidden><p class="field-hint output-path" id="destination-path"></p><button type="button" class="text-button" id="destination-browse">Change folder</button></div>
+            <div id="metadata-settings" hidden><label class="check-label"><input id="preserve-metadata" type="checkbox"> Preserve metadata</label><p class="field-hint">Retains embedded metadata supported by the output format.</p></div>
+          <p class="field-hint" id="output-note"><span data-icon="shield"></span><span>Original files are kept.</span></p>
+          </div>
+          </fieldset>
+        </section>
+        <section class="setting-section" id="resize-section" aria-labelledby="resize-heading">
+          <div class="section-heading"><h2 id="resize-heading"><span class="section-icon" data-icon="resize"></span>Resize</h2><span class="toggle-hint" id="resize-toggle-hint" tabindex="0" aria-describedby="resize-toggle-tooltip"><label class="toggle"><input id="resize-enabled" type="checkbox" role="switch" aria-label="Enable Resize" aria-describedby="resize-toggle-tooltip" disabled><span class="toggle-track" aria-hidden="true"></span></label><span id="resize-toggle-tooltip" class="toggle-tooltip" role="tooltip">Add bitmap images to resize.</span></span></div>
+          <fieldset id="resize-fields" aria-labelledby="resize-heading" disabled hidden>
+            <div class="dimension-grid">
+              <div><label for="min-width">Min width (px)</label><input id="min-width" type="number" min="1" max="32768" step="1" placeholder="No limit"></div>
+              <div><label for="min-height">Min height (px)</label><input id="min-height" type="number" min="1" max="32768" step="1" placeholder="No limit"></div>
+              <div><label for="max-width">Max width (px)</label><input id="max-width" type="number" min="1" max="32768" step="1" placeholder="No limit"></div>
+              <div><label for="max-height">Max height (px)</label><input id="max-height" type="number" min="1" max="32768" step="1" placeholder="No limit"></div>
+            </div>
+            <label for="downscale">Downscaling</label><select id="downscale"><option value="lanczos3">Lanczos 3</option><option value="lanczos2">Lanczos 2</option><option value="cubic">Bicubic</option><option value="linear">Bilinear</option><option value="nearest">Nearest neighbor</option><option value="mitchell">Mitchell</option></select>
+            <label for="upscale">Upscaling</label><select id="upscale"><option value="cubic">Bicubic</option><option value="linear">Bilinear</option><option value="nearest">Nearest neighbor</option><option value="ai-photo">AI Photo</option><option value="ai-cartoon">AI Cartoon</option></select>
+            <p class="field-hint" id="ai-note" hidden>Runs locally when minimum dimensions require upscaling. AI can alter fine details. BSD-3-Clause models.</p>
+            <p class="field-hint">Aspect ratio is always preserved. Blank means no limit. Images within the limits keep their size.</p>
+            <div id="resize-output-settings" class="output-settings" hidden>
+              <label for="resize-destination">Save resized files</label><select id="resize-destination"><option value="folder">In a “hatched” subfolder</option><option value="alongside">Alongside originals</option><option value="custom">Somewhere else</option></select>
+              <div id="resize-destination-custom" hidden><p class="field-hint output-path" id="resize-destination-path"></p><button type="button" class="text-button" id="resize-destination-browse">Change folder</button></div>
+              <label class="check-label"><input id="resize-preserve-metadata" type="checkbox" checked> Preserve metadata</label>
+              <p class="field-hint" id="resize-output-note">Originals are kept. Formats and supported metadata are preserved.</p>
+            </div>
+          </fieldset>
+        </section>
+        <section class="setting-section" id="presets-section" aria-labelledby="presets-heading">
+          <div class="section-heading"><h2 id="presets-heading"><span class="section-icon" data-icon="bookmark"></span>Presets</h2></div>
+          <div class="preset-actions"><button type="button" class="secondary-button" id="save-preset">Save preset</button><button type="button" class="secondary-button" id="load-preset">Load preset</button></div>
+          <p class="field-hint" id="preset-status" role="status" hidden></p>
+        </section>
+      </form>
+      <div class="sidebar-foot"><button class="secondary-button" id="help" type="button"><span data-icon="help"></span>Help</button></div>
+    </aside>
+    <section class="batch-panel" aria-label="File batch">
+      <div class="batch-heading"><div class="batch-title"><h1>Your batch</h1><span id="file-count" class="count-badge">0</span><span id="kind-badge" class="kind-badge" hidden></span></div><div class="batch-actions"><button class="text-button" id="clear" disabled>Clear batch</button><button class="secondary-button" id="add-files"><span data-icon="plus"></span> Add files</button></div></div>
+      <div class="notice" id="notice" role="status" hidden><span id="notice-text"></span><button class="icon-button" id="dismiss-notice" aria-label="Dismiss message">×</button></div>
+      <div class="file-area" id="drop-zone">
+        <div class="table-heading"><span>Import</span><span><span data-icon="arrow"></span> Export</span></div>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-art" aria-hidden="true"><img src="../../assets/egg-yolk.svg" alt=""></div>
+          <h3>Add files to your batch</h3><p>Drop files here to rename or convert them.</p>
+          <button class="primary-small" id="browse-empty"><span data-icon="plus"></span> Choose files</button>
+          <span class="empty-caption">Images, documents and videos</span>
+        </div>
+        <div class="file-list" id="file-list" role="list" aria-label="Import files and planned exports" hidden></div>
+        <div class="drop-overlay" id="drop-overlay" hidden><span data-icon="plus"></span><strong>Drop into this batch</strong><span>Let’s make something of these files.</span></div>
+      </div>
+      <div class="batch-bottom"><span id="batch-summary">No files added yet</span><span id="batch-size"></span><button class="text-button" id="show-output" hidden><span data-icon="folder"></span> Show output</button></div>
+    </section>
+  </main>
+  <footer class="action-bar"><div class="action-status"><span class="status-indicator" id="status-indicator"></span><div><strong id="status-title">No files added</strong><span id="status-detail">Add a few files. We’ll take it from there.</span></div></div><div class="hatch-actions"><button class="text-button" id="cancel" hidden>Cancel batch</button><span class="hatch-count" id="hatch-count"></span><button id="hatch" class="hatch-button" disabled><span data-icon="crackedEgg"></span><span id="hatch-label">Hatch</span><span data-icon="arrow"></span></button></div><progress id="progress" value="0" max="100" aria-label="Batch progress" hidden></progress></footer>
+  <dialog id="about-dialog"><div class="dialog-heading"><img src="../../assets/egg-yolk.svg" width="42" height="42" alt=""><div><h2>batchhatch Help</h2></div><button id="close-about" class="icon-button" aria-label="Close about dialog">×</button></div><div class="dialog-body"><p>Rename any regular file, or convert a batch of the same type. Everything happens locally on your device.</p><dl><dt>Rename</dt><dd>Replace text, add a prefix or suffix, replace the entire name with Rename, or remove a number of characters from the start or end. Extensions are preserved. In Add text, $nn$ numbers files 01, 02, …; $nnn(14)$ starts at 014; $n(0)$ starts at 0. Both dollar signs are required; an explicit starting number goes in parentheses. Numbering follows the file list. Use $df(yyyy-MM-dd)$ for the local date or $df(yyyy-MM-dd, a1d)$ for tomorrow. Date values stay fixed from preview through Hatch. Use hyphens for date/time separators; slashes and colons cannot be used in filenames. Empty names and collisions block Hatch.</dd><dt>Images</dt><dd>PNG, JPEG, WebP, TIFF, HEIC, AVIF, ICO and ICNS → WebP, JPEG, PNG, AVIF, TIFF, ICO or ICNS. HEIC is input only. Icons and images can share a batch. ICO supports 16–256px; ICNS supports 16–1024px, with optional embedded sizes. Icons use transparent square padding; artwork keeps its proportions. Still images only. Orientation is applied. Preserve metadata retains supported embedded tags for bitmap conversions; metadata is otherwise removed. JPEG uses a white background for transparency.</dd><dt>Vector artwork</dt><dd>SVG, EPS and PDF-compatible or PostScript AI → images or icons. Set Rasterization PPI to control resolution. Only the first page/artboard is rendered. SVG images must be embedded. Bitmap-to-vector conversion is not available.</dd><dt>Resize</dt><dd>Resize PNG, JPEG, WebP, TIFF and AVIF without Convert, keeping their formats. Preserve metadata controls whether supported embedded tags are retained. Copies go to a hatched subfolder by default; Somewhere else lets you choose a custom output folder. JPEG uses 100% lossy quality. Vectors, icons and HEIC need Convert with a bitmap output. Set minimum/maximum width and height. Blank means no limit. Source aspect ratio is always preserved; conflicting limits produce an error. Choose separate downscaling and upscaling methods. Icon dimensions are set in Convert.</dd><dt>AI upscaling</dt><dd>AI Photo uses Real-ESRGAN General x4 v3; AI Cartoon uses Real-ESRGAN Anime Video v3, by Xintao Wang. Models run locally on WebGPU, with CPU fallback. Set a minimum dimension to request an upscale. Multiple passes and a final resize fit your limits; alpha is resized separately. AI can alter text and fine details. Both models use the BSD-3-Clause license.</dd><dt>Videos</dt><dd>MP4, MOV, MKV, WMV, AVI and WebM. Converts the first video and audio tracks; subtitles and additional tracks are not carried across.</dd><dt>Documents</dt><dd>Markdown, DOCX, RTF, TXT and ODT → DOCX, PDF, Markdown, RTF, TXT or ODT. Layout can change; PDF export currently omits linked images. DOC and PDF input support text extraction to TXT. Scanned PDFs need OCR and are not supported.</dd></dl><div class="integration-card"><strong id="integration-title">Explorer shortcut</strong><p id="integration-description">Enable “Add to batch” under “Show more options”. This classic shortcut supports selections of up to 100 files. For larger batches, drag files here.</p><button class="secondary-button" id="toggle-integration">Enable Explorer shortcut</button></div><p class="about-foot">batchhatch <span id="version">0.4.4</span> · Made for the little tasks that add up.</p></div></dialog>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

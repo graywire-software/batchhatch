@@ -1,0 +1,140 @@
+{
+  "name": "batchhatch",
+  "version": "0.6.1",
+  "private": true,
+  "description": "A little egg. A better batch. Rename, convert and compress files together.",
+  "author": "batchhatch",
+  "license": "MIT",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start:windows": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/build-windows-ui.ps1 -Publish -Launch",
+    "build:windows": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/package-windows-native.ps1",
+    "build:windows:dev": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/build-windows-ui.ps1 -Publish",
+    "test:windows:ai": "node scripts/test-windows-ai.cjs",
+    "test:backend": "node --test test/backend.test.cjs",
+    "test:windows": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/test-windows-ui.ps1",
+    "test:windows:package": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/test-windows-package.ps1",
+    "start": "node scripts/start.cjs",
+    "test": "node --test test/*.test.cjs",
+    "test:ui": "playwright test",
+    "test:ai": "node scripts/test-ai.cjs",
+    "test:native": "node scripts/test-native.cjs",
+    "assets": "node scripts/make-icons.cjs",
+    "setup:tools": "install-electron && node scripts/fetch-pandoc.cjs && node scripts/fetch-ai.cjs && npm run build:finder",
+    "licenses": "node scripts/licenses.cjs",
+    "build": "npm run assets && npm run setup:tools && npm run licenses && electron-builder --dir",
+    "dist:win": "npm run build:windows",
+    "dist:win:electron": "npm run assets && npm run setup:tools && npm run build:native && npm run licenses && electron-builder --win nsis portable --x64",
+    "dist:mac": "npm run dist:mac:native",
+    "dist:mac:local": "npm run dist:mac:native",
+    "check": "node scripts/check.cjs",
+    "setup:ai": "node scripts/fetch-ai.cjs",
+    "build:native": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/build-native.ps1",
+    "build:finder": "node scripts/build-finder.cjs",
+    "test:finder": "node scripts/test-finder.cjs",
+    "build:mac": "node scripts/build-macos-native.cjs",
+    "start:mac": "node scripts/build-macos-native.cjs --launch",
+    "dist:mac:native": "node scripts/package-macos-native.cjs",
+    "test:mac": "node scripts/test-macos-native.cjs",
+    "test:mac:ai": "node scripts/test-macos-ai.cjs",
+    "test:mac:finder": "node scripts/test-macos-finder.cjs",
+    "test:mac:open": "node scripts/test-macos-open.cjs",
+    "dist:mac:electron": "npm run assets && npm run setup:tools && npm run licenses && electron-builder --mac dmg zip",
+    "test:mac:package": "node scripts/test-macos-package.cjs"
+  },
+  "dependencies": {
+    "@fiahfy/icns": "0.0.7",
+    "@jspawn/ghostscript-wasm": "0.0.2",
+    "@resvg/resvg-js": "2.6.2",
+    "decode-ico": "0.4.1",
+    "ffmpeg-static": "5.3.0",
+    "heic-decode": "2.1.0",
+    "onnxruntime-web": "1.27.0",
+    "pdfjs-dist": "6.4.299",
+    "sharp": "0.35.5",
+    "word-extractor": "1.0.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "electron": "44.7.2",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "com.batchhatch.app",
+    "productName": "batchhatch",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "assets/icon.png",
+      "assets/windows/icon.ico",
+      "assets/egg-white.svg",
+      "assets/egg-yolk.svg",
+      "package.json",
+      "THIRD_PARTY_NOTICES.md",
+      "!node_modules/onnxruntime-web/**",
+      "!node_modules/onnxruntime-common/**"
+    ],
+    "asarUnpack": [
+      "node_modules/@img/**/*",
+      "node_modules/@resvg/**/*",
+      "node_modules/sharp/**/*",
+      "node_modules/ffmpeg-static/**/*"
+    ],
+    "extraResources": [
+      "LICENSE",
+      {
+        "from": "vendor/pandoc",
+        "to": "pandoc"
+      },
+      {
+        "from": "licenses",
+        "to": "licenses"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "from": "vendor/ai",
+        "to": "ai"
+      }
+    ],
+    "npmRebuild": false,
+    "win": {
+      "icon": "assets/windows/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "include": "scripts/installer.nsh",
+      "artifactName": "batchhatch-${version}-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "batchhatch-${version}-portable.${ext}"
+    },
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "assets/icon.png",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "extraResources": [
+        {
+          "from": "vendor/finder",
+          "to": "finder"
+        }
+      ]
+    }
+  }
+}

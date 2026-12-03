@@ -1,0 +1,21 @@
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const { execFileSync } = require('node:child_process');
+const root = path.resolve(__dirname, '..');
+const run = (cmd, args) => execFileSync(cmd, args, { cwd: root, stdio: 'inherit' });
+(async () => {
+  if (process.platform !== 'darwin') throw Error('macOS packaging requires a Mac.');
+  run(process.execPath, [path.join(root, 'scripts/build-macos-native.cjs')]);
+  const work = path.join(root, '.native-mac'), disk = path.join(work, 'disk');
+  await fs.rm(disk, { recursive: true, force: true }); await fs.mkdir(disk, { recursive: true });
+  run('ditto', [path.join(work, 'batchhatch.app'), path.join(disk, 'batchhatch.app')]);
+  await fs.symlink('/Applications', path.join(disk, 'Applications'));
+  const output = path.join(root, 'dist/mac-native'); await fs.mkdir(output, { recursive: true });
+  const name = `batchhatch-${require('../package.json').version}-${process.arch}.dmg`, target = path.join(output, name);
+  run('hdiutil', ['create', '-ov', '-format', 'UDZO', '-fs', 'HFS+', '-volname', 'batchhatch', '-srcfolder', disk, target]);
+  run('hdiutil', ['verify', target]);
+  const hash = crypto.createHash('sha256').update(await fs.readFile(target)).digest('hex');
+  await fs.writeFile(path.join(output, 'SHA256SUMS.txt'), `${hash}  ${name}\n`);
+  console.log(`DMG and SHA-256 checksum ready in ${output}`);
+})().catch(error => { console.error(error); process.exitCode = 1; });
