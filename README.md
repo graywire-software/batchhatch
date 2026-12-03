@@ -1,3 +1,5 @@
+<img width="256" height="256" alt="egg-yolk" src="https://github.com/user-attachments/assets/ebc6d611-1b56-4db4-800c-47ea72de83a7" />
+
 # batchhatch
 
 batchhatch is a desktop utility for batch file management. It support multiple actions like renaming, conversion, resizing, and upscaling. Everything is egg-themed, performed on-device, and offline.
