@@ -4,6 +4,9 @@
 
 batchhatch is a desktop utility for batch file management. It support multiple actions like renaming, conversion, resizing, and upscaling. Everything is egg-themed, performed on-device, and offline.
 
+<img width="526" height="428" alt="screenshot-windows-rename-dark" src="https://github.com/user-attachments/assets/ecae90ab-5c13-4996-bc98-8243a29972e9" />
+<img width="526" height="428" alt="screenshot-windows-convert-light" src="https://github.com/user-attachments/assets/782d3e26-aeeb-4fe2-9610-0775b64dc581" />
+
 ## Use batchhatch
 
 1. Drop files into the window or click **Add files**.
