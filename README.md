@@ -2,7 +2,7 @@
 
 # batchhatch
 
-batchhatch is a desktop utility for batch file management. It support multiple actions like renaming, conversion, resizing, and upscaling. Everything is egg-themed, performed on-device, and offline.
+batchhatch is a desktop utility for batch file management. It support multiple actions like bulk renaming, conversion, resizing, and AI-upscaling. Everything is performed on-device, offline, and egg-themed.
 
 <img width="40%" height="auto" alt="screenshot-windows-rename-dark" src="https://github.com/user-attachments/assets/ecae90ab-5c13-4996-bc98-8243a29972e9" />
 <img width="40%" height="auto" alt="screenshot-windows-convert-light" src="https://github.com/user-attachments/assets/782d3e26-aeeb-4fe2-9610-0775b64dc581" />
